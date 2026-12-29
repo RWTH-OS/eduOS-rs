@@ -824,6 +824,9 @@ pub fn create_usr_pgd() -> PhysAddr {
 
 		scheduler::set_root_page_table(physical_address);
 
+		// switch to the new address space
+		controlregs::cr3_write(physical_address.as_u64());
+
 		irq_nested_enable(irq);
 
 		physical_address

@@ -34,6 +34,12 @@ impl SyscallTable {
 			],
 		}
 	}
+
+	/// Returns the handler pointer for the system call `no`, if it exists.
+	#[allow(dead_code)] // unused on x86_64, which indexes the table in assembly
+	pub(crate) fn get(&self, no: usize) -> Option<*const usize> {
+		self.handle.get(no).copied()
+	}
 }
 
 unsafe impl Send for SyscallTable {}
