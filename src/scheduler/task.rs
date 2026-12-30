@@ -12,6 +12,9 @@ pub(crate) enum TaskStatus {
 	Invalid,
 	Ready,
 	Running,
+	/// not used in this stage
+	#[allow(dead_code)]
+	Blocked,
 	Finished,
 	Idle,
 }
