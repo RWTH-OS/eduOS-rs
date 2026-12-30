@@ -16,12 +16,12 @@ const KERNEL_CODE_SELECTOR: SegmentSelector = SegmentSelector::new(1, Ring::Ring
 
 /// Enable Interrupts
 pub fn irq_enable() {
-	unsafe { asm!("sti", options(nomem, nostack, preserves_flags)) };
+	unsafe { asm!("sti", options(nostack, preserves_flags)) };
 }
 
 /// Disable Interrupts
 pub fn irq_disable() {
-	unsafe { asm!("cli", options(nomem, nostack, preserves_flags)) };
+	unsafe { asm!("cli", options(nostack, preserves_flags)) };
 }
 
 /// Determines, if the interrupt flags (IF) is set
