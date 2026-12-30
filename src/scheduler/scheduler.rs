@@ -154,7 +154,10 @@ impl Scheduler {
 		if let Some(next_task) = next_task {
 			let (new_id, new_stack_pointer) = {
 				let mut borrowed = next_task.borrow_mut();
-				borrowed.status = TaskStatus::Running;
+				// the idle task keeps its state
+				if borrowed.status != TaskStatus::Idle {
+					borrowed.status = TaskStatus::Running;
+				}
 				(borrowed.id, borrowed.last_stack_pointer)
 			};
 
