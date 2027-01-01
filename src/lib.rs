@@ -1,6 +1,6 @@
 #![feature(linked_list_cursors)]
 #![feature(alloc_error_handler)]
-#![feature(abi_x86_interrupt)]
+#![cfg_attr(target_arch = "x86_64", feature(abi_x86_interrupt))]
 #![feature(specialization)]
 #![feature(const_trait_impl)]
 #![allow(clippy::module_inception)]

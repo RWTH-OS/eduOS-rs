@@ -11,7 +11,6 @@ use eduos_rs::scheduler::task::NORMAL_PRIORITY;
 use eduos_rs::syscall;
 use eduos_rs::syscall::{SYSNO_EXIT, SYSNO_MESSAGE};
 use eduos_rs::{LogLevel, LOGGER};
-use x86::controlregs;
 
 extern "C" fn user_foo() {
 	// try to call a kernel function => page fault
@@ -25,12 +24,11 @@ extern "C" fn user_foo() {
 }
 
 extern "C" fn create_user_foo() {
-	unsafe {
-		controlregs::cr3_write(arch::x86::mm::paging::create_usr_pgd().as_u64());
-	}
+	// Create a new address space and switch to it
+	arch::create_usr_pgd();
 
 	// Map demo code in our user-space
-	arch::x86::mm::paging::map_usr_entry(user_foo);
+	arch::map_usr_entry(user_foo);
 
 	debug!("jump to user land");
 	unsafe {

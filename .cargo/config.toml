@@ -8,3 +8,9 @@ target = "x86_64-eduos.json"
 
 [target.x86_64-eduos]
 runner = "bootimage runner"
+
+[target.riscv64-eduos]
+rustflags = [
+  "-C", "link-arg=-Tsrc/arch/riscv64/kernel/link.ld"
+]
+runner = "qemu-system-riscv64 -machine virt -cpu rv64,sstc=on -bios none -display none -serial stdio -smp 1 -m 256M -kernel "

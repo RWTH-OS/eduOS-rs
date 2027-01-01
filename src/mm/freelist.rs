@@ -270,6 +270,8 @@ impl FreeList<PhysAddr> {
 	}
 }
 
+// The identity-mapped kernel of riscv64 doesn't manage virtual addresses.
+#[cfg_attr(target_arch = "riscv64", allow(dead_code))]
 impl FreeList<VirtAddr> {
 	pub fn allocate(
 		&mut self,
