@@ -9,9 +9,9 @@ use core::sync::atomic::{AtomicU32, Ordering};
 static TID_COUNTER: AtomicU32 = AtomicU32::new(0);
 
 pub(crate) struct Scheduler {
-	/// task id which is currently running
+	/// task which is currently running
 	current_task: Rc<RefCell<Task>>,
-	/// task id of the idle task
+	/// idle task
 	idle_task: Rc<RefCell<Task>>,
 	/// queue of tasks, which are ready
 	ready_queue: TaskQueue,
